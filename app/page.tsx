@@ -252,15 +252,31 @@ const TimesheetComponent: FC = () => {
       setData(rows);
       setFormulas(formulasData.formulas || {});
       
+      console.log('📊 Initial data loaded:', {
+        rows: rows.length,
+        headers: headersList.length,
+        formulas: Object.keys(formulasData.formulas || {}).length,
+        sampleData: rows.slice(0, 3).map(row => row.slice(0, 5))
+      });
+      
       // Calculate formulas after data is set
       setTimeout(() => {
+        console.log('🔄 Calculating initial formulas...');
         calculateAllFormulas(rows, formulasData.formulas || {}, headersList);
-      }, 100);
+      }, 500);
     });
   }, []);
 
   const calculateAllFormulas = useCallback((dataArray: (string | number)[][], formulasObj: Record<string, Array<{ row: number; formula: string }>>, headersList: string[]) => {
-    if (!hotTableRef.current?.hotInstance) return;
+    if (!hotTableRef.current?.hotInstance) {
+      console.log('⚠️ Cannot calculate formulas: no instance');
+      return;
+    }
+    
+    console.log('🧮 Starting formula calculations...', {
+      formulaColumns: Object.keys(formulasObj).length,
+      dataRows: dataArray.length
+    });
     
     const instance = hotTableRef.current.hotInstance;
     const indexMap = new Map<string, number>();
@@ -268,52 +284,115 @@ const TimesheetComponent: FC = () => {
       indexMap.set(header, index);
     });
     
+    let calculatedCount = 0;
+    
     // Calculate each formula
     Object.entries(formulasObj).forEach(([columnName, formulaList]) => {
       const colIndex = indexMap.get(columnName);
-      if (colIndex === undefined) return;
+      if (colIndex === undefined) {
+        console.log(`⚠️ Column "${columnName}" not found in headers`);
+        return;
+      }
       
       formulaList.forEach(({ row, formula }) => {
-        const result = evaluateFormula(formula, dataArray, row - 1, indexMap); // row is 1-based in JSON
-        if (row - 1 < dataArray.length) {
-          instance.setDataAtCell(row - 1, colIndex, result);
+        const rowIndex = row - 1; // row is 1-based in JSON
+        if (rowIndex < dataArray.length) {
+          const result = evaluateFormula(formula, dataArray, rowIndex, indexMap);
+          instance.setDataAtCell(rowIndex, colIndex, result);
+          calculatedCount++;
+          console.log(`✅ Calculated ${columnName}[${row}]: ${formula} = ${result}`);
         }
       });
     });
+    
+    console.log(`✅ Formula calculations complete: ${calculatedCount} formulas calculated`);
   }, []);
 
   const handleAfterChange = useCallback((changes: Handsontable.CellChange[] | null, source: string) => {
-    const changeKey = `${source}-${JSON.stringify(changes)}`;
-    if (!changes || !hotTableRef.current?.hotInstance || changeKey === lastChangeRef.current) {
+    console.log('📝 handleAfterChange called:', { 
+      changes, 
+      source, 
+      hasChanges: !!changes, 
+      hasInstance: !!hotTableRef.current?.hotInstance 
+    });
+
+    if (!changes || changes.length === 0) {
+      console.log('⚠️ No changes or empty changes array');
       return;
     }
 
-    const ignoreSources = ['loadData', 'updateData', 'autofill'];
+    if (!hotTableRef.current?.hotInstance) {
+      console.log('⚠️ No hot instance available');
+      return;
+    }
+
+    // Only ignore internal programmatic updates, not user edits
+    const ignoreSources = ['loadData', 'updateData'];
     if (ignoreSources.includes(source)) {
+      console.log('⏭️ Ignoring source:', source);
+      return;
+    }
+
+    const changeKey = `${source}-${JSON.stringify(changes)}`;
+    if (changeKey === lastChangeRef.current) {
+      console.log('⏭️ Duplicate change detected, skipping');
       return;
     }
 
     lastChangeRef.current = changeKey;
 
-    console.log('🔄 Data Changed:', { source, changes });
+    console.log('✅ Processing change:', {
+      source,
+      changesCount: changes.length,
+      changes: changes.map((change: Handsontable.CellChange) => ({
+        row: change[0],
+        col: change[1],
+        oldValue: change[2],
+        newValue: change[3]
+      }))
+    });
 
-    // Update the data state
-    const allData = hotTableRef.current.hotInstance.getData();
-    setData([...allData]);
+    // Get current data from the instance
+    const instance = hotTableRef.current.hotInstance;
+    const allData = instance.getData();
+    
+    console.log('📊 Current data before update:', {
+      rowCount: allData.length,
+      sampleRow: allData[changes[0][0]]?.slice(0, 5)
+    });
 
-    // Recalculate formulas after a short delay
+    // Update the data state immediately
+    setData(allData.map(row => [...row]));
+
+    console.log('✅ Data state updated');
+
+    // Recalculate formulas after a short delay to allow state to settle
     setTimeout(() => {
       if (hotTableRef.current?.hotInstance) {
+        console.log('🔄 Recalculating formulas...');
         const currentData = hotTableRef.current.hotInstance.getData();
         calculateAllFormulas(currentData, formulas, headers);
+        
         // Update state again after formulas are calculated
-        setData([...hotTableRef.current.hotInstance.getData()]);
+        const updatedData = hotTableRef.current.hotInstance.getData();
+        setData(updatedData.map(row => [...row]));
+        
+        console.log('✅ Formulas recalculated and state updated');
+        console.log('📋 Final data:', {
+          rowCount: updatedData.length,
+          changedRow: updatedData[changes[0][0]],
+          sampleCells: updatedData.slice(changes[0][0], changes[0][0] + 1).map(row => 
+            row.slice(0, 10)
+          )
+        });
       }
-    }, 100);
+    }, 150);
 
+    // Reset the change key after processing
     setTimeout(() => {
       lastChangeRef.current = '';
-    }, 100);
+      console.log('🔄 Change key reset');
+    }, 200);
   }, [formulas, headers, calculateAllFormulas]);
 
   // Generate columns configuration
@@ -433,7 +512,21 @@ const TimesheetComponent: FC = () => {
         undo={true}
         search={true}
         columnSorting={{ indicator: true }}
+        beforeChange={(changes: Handsontable.CellChange[] | null, source: string) => {
+          console.log('🔵 beforeChange triggered:', {
+            changes,
+            source,
+            hasChanges: !!changes
+          });
+          return true; // Allow the change
+        }}
         afterChange={handleAfterChange}
+        afterSelection={(row: number, col: number) => {
+          if (hotTableRef.current?.hotInstance) {
+            const value = hotTableRef.current.hotInstance.getDataAtCell(row, col);
+            console.log('👆 Cell selected:', { row, col, value });
+          }
+        }}
         cells={useMemo(() => (row: number, col: number) => {
           const cellMeta: Handsontable.CellMeta = {};
           
