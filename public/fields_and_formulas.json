@@ -1,0 +1,483 @@
+{
+  "sheet_name": "Timesheet",
+  "period": "",
+  "fields": [
+    "Name",
+    "ID",
+    "Project",
+    "Location",
+    "Position",
+    "Vendor",
+    "Iqama No.",
+    "Active",
+    "AJEER",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "Rate",
+    "Gross Payout",
+    "Deductions",
+    "OT Rate",
+    "OT Units",
+    "Total OT",
+    "Advance",
+    "Housing",
+    "Allowances",
+    "Net Payout",
+    "Labor Basic",
+    "Labor Net",
+    "Company Net"
+  ],
+  "formulas": {
+    "31": [
+      {
+        "row": 4,
+        "formula": "=COUNTBLANK(AO8:AO29)"
+      }
+    ],
+    "Gross Payout": [
+      {
+        "row": 8,
+        "formula": "=(AO8/#REF!)*(COUNTIF(J8:AN8,\"X\")+COUNTIF(J8:AN8,\"DO\")+COUNTIF(J8:AN8,\"OT\")+COUNTIF(J8:AN8,\"PH\"))"
+      },
+      {
+        "row": 9,
+        "formula": "=(AO9/#REF!)*(COUNTIF(J9:AN9,\"X\")+COUNTIF(J9:AN9,\"DO\")+COUNTIF(J9:AN9,\"OT\")+COUNTIF(J9:AN9,\"PH\"))"
+      },
+      {
+        "row": 10,
+        "formula": "=(AO10/#REF!)*(COUNTIF(J10:AN10,\"X\")+COUNTIF(J10:AN10,\"DO\")+COUNTIF(J10:AN10,\"OT\")+COUNTIF(J10:AN10,\"PH\"))"
+      },
+      {
+        "row": 11,
+        "formula": "=(AO11/#REF!)*(COUNTIF(J11:AN11,\"X\")+COUNTIF(J11:AN11,\"DO\")+COUNTIF(J11:AN11,\"OT\")+COUNTIF(J11:AN11,\"PH\"))"
+      },
+      {
+        "row": 12,
+        "formula": "=(AO12/#REF!)*(COUNTIF(J12:AN12,\"X\")+COUNTIF(J12:AN12,\"DO\")+COUNTIF(J12:AN12,\"OT\")+COUNTIF(J12:AN12,\"PH\"))"
+      },
+      {
+        "row": 13,
+        "formula": "=(AO13/#REF!)*(COUNTIF(J13:AN13,\"X\")+COUNTIF(J13:AN13,\"DO\")+COUNTIF(J13:AN13,\"OT\")+COUNTIF(J13:AN13,\"PH\"))"
+      },
+      {
+        "row": 14,
+        "formula": "=(AO14/#REF!)*(COUNTIF(J14:AN14,\"X\")+COUNTIF(J14:AN14,\"DO\")+COUNTIF(J14:AN14,\"OT\")+COUNTIF(J14:AN14,\"PH\"))"
+      },
+      {
+        "row": 15,
+        "formula": "=(AO15/#REF!)*(COUNTIF(J15:AN15,\"X\")+COUNTIF(J15:AN15,\"DO\")+COUNTIF(J15:AN15,\"OT\")+COUNTIF(J15:AN15,\"PH\"))"
+      },
+      {
+        "row": 16,
+        "formula": "=(AO16/#REF!)*(COUNTIF(J16:AN16,\"X\")+COUNTIF(J16:AN16,\"DO\")+COUNTIF(J16:AN16,\"OT\")+COUNTIF(J16:AN16,\"PH\"))"
+      },
+      {
+        "row": 17,
+        "formula": "=(AO17/#REF!)*(COUNTIF(J17:AN17,\"X\")+COUNTIF(J17:AN17,\"DO\")+COUNTIF(J17:AN17,\"OT\")+COUNTIF(J17:AN17,\"PH\"))"
+      },
+      {
+        "row": 18,
+        "formula": "=(AO18/31)*(COUNTIF(J18:AN18,\"X\")+COUNTIF(J18:AN18,\"DO\")+COUNTIF(J18:AN18,\"OT\")+COUNTIF(J18:AN18,\"PH\"))"
+      },
+      {
+        "row": 19,
+        "formula": "=(AO19/31)*(COUNTIF(J19:AN19,\"X\")+COUNTIF(J19:AN19,\"DO\")+COUNTIF(J19:AN19,\"OT\")+COUNTIF(J19:AN19,\"PH\"))"
+      },
+      {
+        "row": 20,
+        "formula": "=(AO20/31)*(COUNTIF(J20:AN20,\"X\")+COUNTIF(J20:AN20,\"DO\")+COUNTIF(J20:AN20,\"OT\")+COUNTIF(J20:AN20,\"PH\"))"
+      },
+      {
+        "row": 21,
+        "formula": "=(AO21/31)*(COUNTIF(J21:AN21,\"X\")+COUNTIF(J21:AN21,\"DO\")+COUNTIF(J21:AN21,\"OT\")+COUNTIF(J21:AN21,\"PH\"))"
+      },
+      {
+        "row": 22,
+        "formula": "=(AO22/31)*(COUNTIF(J22:AN22,\"X\")+COUNTIF(J22:AN22,\"DO\")+COUNTIF(J22:AN22,\"OT\")+COUNTIF(J22:AN22,\"PH\"))"
+      },
+      {
+        "row": 23,
+        "formula": "=(AO23/31)*(COUNTIF(J23:AN23,\"X\")+COUNTIF(J23:AN23,\"DO\")+COUNTIF(J23:AN23,\"OT\")+COUNTIF(J23:AN23,\"PH\"))"
+      },
+      {
+        "row": 24,
+        "formula": "=(AO24/31)*(COUNTIF(J24:AN24,\"X\")+COUNTIF(J24:AN24,\"DO\")+COUNTIF(J24:AN24,\"OT\")+COUNTIF(J24:AN24,\"PH\"))"
+      },
+      {
+        "row": 25,
+        "formula": "=(AO25/31)*(COUNTIF(J25:AN25,\"X\")+COUNTIF(J25:AN25,\"DO\")+COUNTIF(J25:AN25,\"OT\")+COUNTIF(J25:AN25,\"PH\"))"
+      },
+      {
+        "row": 26,
+        "formula": "=(AO26/31)*(COUNTIF(J26:AN26,\"X\")+COUNTIF(J26:AN26,\"DO\")+COUNTIF(J26:AN26,\"OT\")+COUNTIF(J26:AN26,\"PH\"))"
+      },
+      {
+        "row": 27,
+        "formula": "=(AO27/31)*(COUNTIF(J27:AN27,\"X\")+COUNTIF(J27:AN27,\"DO\")+COUNTIF(J27:AN27,\"OT\")+COUNTIF(J27:AN27,\"PH\"))"
+      },
+      {
+        "row": 28,
+        "formula": "=(AO28/31)*(COUNTIF(J28:AN28,\"X\")+COUNTIF(J28:AN28,\"DO\")+COUNTIF(J28:AN28,\"OT\")+COUNTIF(J28:AN28,\"PH\"))"
+      },
+      {
+        "row": 29,
+        "formula": "=(AO29/31)*(COUNTIF(J29:AN29,\"X\")+COUNTIF(J29:AN29,\"DO\")+COUNTIF(J29:AN29,\"OT\")+COUNTIF(J29:AN29,\"PH\"))"
+      },
+      {
+        "row": 30,
+        "formula": "=SUM(AP8:AP29)"
+      }
+    ],
+    "Labor Net": [
+      {
+        "row": 8,
+        "formula": "=((AY8/#REF!)*(COUNTIF(J8:AN8,\"X\")+COUNTIF(J8:AN8,\"DO\")+COUNTIF(J8:AN8,\"OT\")+COUNTIF(J8:AN8,\"PH\")))+AW8+AV8+AT8-AU8"
+      },
+      {
+        "row": 9,
+        "formula": "=((AY9/#REF!)*(COUNTIF(J9:AN9,\"X\")+COUNTIF(J9:AN9,\"DO\")+COUNTIF(J9:AN9,\"OT\")+COUNTIF(J9:AN9,\"PH\")))+AW9+AV9+AT9-AU9"
+      },
+      {
+        "row": 10,
+        "formula": "=((AY10/#REF!)*(COUNTIF(J10:AN10,\"X\")+COUNTIF(J10:AN10,\"DO\")+COUNTIF(J10:AN10,\"OT\")+COUNTIF(J10:AN10,\"PH\")))+AW10+AV10+AT10-AU10"
+      },
+      {
+        "row": 11,
+        "formula": "=((AY11/#REF!)*(COUNTIF(J11:AN11,\"X\")+COUNTIF(J11:AN11,\"DO\")+COUNTIF(J11:AN11,\"OT\")+COUNTIF(J11:AN11,\"PH\")))+AW11+AV11+AT11-AU11"
+      },
+      {
+        "row": 12,
+        "formula": "=((AY12/#REF!)*(COUNTIF(J12:AN12,\"X\")+COUNTIF(J12:AN12,\"DO\")+COUNTIF(J12:AN12,\"OT\")+COUNTIF(J12:AN12,\"PH\")))+AW12+AV12+AT12-AU12"
+      },
+      {
+        "row": 13,
+        "formula": "=((AY13/#REF!)*(COUNTIF(J13:AN13,\"X\")+COUNTIF(J13:AN13,\"DO\")+COUNTIF(J13:AN13,\"OT\")+COUNTIF(J13:AN13,\"PH\")))+AW13+AV13+AT13-AU13"
+      },
+      {
+        "row": 14,
+        "formula": "=((AY14/#REF!)*(COUNTIF(J14:AN14,\"X\")+COUNTIF(J14:AN14,\"DO\")+COUNTIF(J14:AN14,\"OT\")+COUNTIF(J14:AN14,\"PH\")))+AW14+AV14+AT14-AU14"
+      },
+      {
+        "row": 15,
+        "formula": "=((AY15/#REF!)*(COUNTIF(J15:AN15,\"X\")+COUNTIF(J15:AN15,\"DO\")+COUNTIF(J15:AN15,\"OT\")+COUNTIF(J15:AN15,\"PH\")))+AW15+AV15+AT15-AU15"
+      },
+      {
+        "row": 16,
+        "formula": "=((AY16/#REF!)*(COUNTIF(J16:AN16,\"X\")+COUNTIF(J16:AN16,\"DO\")+COUNTIF(J16:AN16,\"OT\")+COUNTIF(J16:AN16,\"PH\")))+AW16+AV16+AT16-AU16"
+      },
+      {
+        "row": 17,
+        "formula": "=((AY17/#REF!)*(COUNTIF(J17:AN17,\"X\")+COUNTIF(J17:AN17,\"DO\")+COUNTIF(J17:AN17,\"OT\")+COUNTIF(J17:AN17,\"PH\")))+AW17+AV17+AT17-AU17"
+      },
+      {
+        "row": 18,
+        "formula": "=((AY18/31)*(COUNTIF(J18:AN18,\"X\")+COUNTIF(J18:AN18,\"DO\")+COUNTIF(J18:AN18,\"OT\")+COUNTIF(J18:AN18,\"PH\")))+AW18+AV18+AT18-AU18"
+      },
+      {
+        "row": 19,
+        "formula": "=((AY19/31)*(COUNTIF(J19:AN19,\"X\")+COUNTIF(J19:AN19,\"DO\")+COUNTIF(J19:AN19,\"OT\")+COUNTIF(J19:AN19,\"PH\")))+AW19+AV19+AT19-AU19"
+      },
+      {
+        "row": 20,
+        "formula": "=((AY20/31)*(COUNTIF(J20:AN20,\"X\")+COUNTIF(J20:AN20,\"DO\")+COUNTIF(J20:AN20,\"OT\")+COUNTIF(J20:AN20,\"PH\")))+AW20+AV20+AT20-AU20"
+      },
+      {
+        "row": 21,
+        "formula": "=((AY21/31)*(COUNTIF(J21:AN21,\"X\")+COUNTIF(J21:AN21,\"DO\")+COUNTIF(J21:AN21,\"OT\")+COUNTIF(J21:AN21,\"PH\")))+AW21+AV21+AT21-AU21"
+      },
+      {
+        "row": 22,
+        "formula": "=((AY22/31)*(COUNTIF(J22:AN22,\"X\")+COUNTIF(J22:AN22,\"DO\")+COUNTIF(J22:AN22,\"OT\")+COUNTIF(J22:AN22,\"PH\")))+AW22+AV22+AT22-AU22"
+      },
+      {
+        "row": 23,
+        "formula": "=((AY23/31)*(COUNTIF(J23:AN23,\"X\")+COUNTIF(J23:AN23,\"DO\")+COUNTIF(J23:AN23,\"OT\")+COUNTIF(J23:AN23,\"PH\")))+AW23+AV23+AT23-AU23"
+      },
+      {
+        "row": 24,
+        "formula": "=((AY24/31)*(COUNTIF(J24:AN24,\"X\")+COUNTIF(J24:AN24,\"DO\")+COUNTIF(J24:AN24,\"OT\")+COUNTIF(J24:AN24,\"PH\")))+AW24+AV24+AT24-AU24"
+      },
+      {
+        "row": 25,
+        "formula": "=((AY25/31)*(COUNTIF(J25:AN25,\"X\")+COUNTIF(J25:AN25,\"DO\")+COUNTIF(J25:AN25,\"OT\")+COUNTIF(J25:AN25,\"PH\")))+AW25+AV25+AT25-AU25"
+      },
+      {
+        "row": 26,
+        "formula": "=((AY26/31)*(COUNTIF(J26:AN26,\"X\")+COUNTIF(J26:AN26,\"DO\")+COUNTIF(J26:AN26,\"OT\")+COUNTIF(J26:AN26,\"PH\")))+AW26+AV26+AT26-AU26"
+      },
+      {
+        "row": 27,
+        "formula": "=((AY27/31)*(COUNTIF(J27:AN27,\"X\")+COUNTIF(J27:AN27,\"DO\")+COUNTIF(J27:AN27,\"OT\")+COUNTIF(J27:AN27,\"PH\")))+AW27+AV27+AT27-AU27"
+      },
+      {
+        "row": 28,
+        "formula": "=((AY28/31)*(COUNTIF(J28:AN28,\"X\")+COUNTIF(J28:AN28,\"DO\")+COUNTIF(J28:AN28,\"OT\")+COUNTIF(J28:AN28,\"PH\")))+AW28+AV28+AT28-AU28"
+      },
+      {
+        "row": 29,
+        "formula": "=((AY29/31)*(COUNTIF(J29:AN29,\"X\")+COUNTIF(J29:AN29,\"DO\")+COUNTIF(J29:AN29,\"OT\")+COUNTIF(J29:AN29,\"PH\")))+AW29+AV29+AT29-AU29"
+      },
+      {
+        "row": 30,
+        "formula": "=SUM(AZ8:AZ29)"
+      }
+    ],
+    "Deductions": [
+      {
+        "row": 18,
+        "formula": "=AO18-AP18"
+      },
+      {
+        "row": 19,
+        "formula": "=AO19-AP19"
+      },
+      {
+        "row": 20,
+        "formula": "=AO20-AP20"
+      },
+      {
+        "row": 21,
+        "formula": "=AO21-AP21"
+      },
+      {
+        "row": 22,
+        "formula": "=AO22-AP22"
+      },
+      {
+        "row": 23,
+        "formula": "=AO23-AP23"
+      },
+      {
+        "row": 24,
+        "formula": "=AO24-AP24"
+      },
+      {
+        "row": 25,
+        "formula": "=AO25-AP25"
+      },
+      {
+        "row": 26,
+        "formula": "=AO26-AP26"
+      },
+      {
+        "row": 27,
+        "formula": "=AO27-AP27"
+      },
+      {
+        "row": 28,
+        "formula": "=AO28-AP28"
+      },
+      {
+        "row": 29,
+        "formula": "=AO29-AP29"
+      },
+      {
+        "row": 30,
+        "formula": "=SUM(AQ8:AQ29)"
+      }
+    ],
+    "Net Payout": [
+      {
+        "row": 18,
+        "formula": "=AP18+AT18+AV18+AW18-AU18"
+      },
+      {
+        "row": 19,
+        "formula": "=AP19+AT19+AV19+AW19-AU19"
+      },
+      {
+        "row": 20,
+        "formula": "=AP20+AT20+AV20+AW20-AU20"
+      },
+      {
+        "row": 21,
+        "formula": "=AP21+AT21+AV21+AW21-AU21"
+      },
+      {
+        "row": 22,
+        "formula": "=AP22+AT22+AV22+AW22-AU22"
+      },
+      {
+        "row": 23,
+        "formula": "=AP23+AT23+AV23+AW23-AU23"
+      },
+      {
+        "row": 24,
+        "formula": "=AP24+AT24+AV24+AW24-AU24"
+      },
+      {
+        "row": 25,
+        "formula": "=AP25+AT25+AV25+AW25-AU25"
+      },
+      {
+        "row": 26,
+        "formula": "=AP26+AT26+AV26+AW26-AU26"
+      },
+      {
+        "row": 27,
+        "formula": "=AP27+AT27+AV27+AW27-AU27"
+      },
+      {
+        "row": 28,
+        "formula": "=AP28+AT28+AV28+AW28-AU28"
+      },
+      {
+        "row": 29,
+        "formula": "=AP29+AT29+AV29+AW29-AU29"
+      },
+      {
+        "row": 30,
+        "formula": "=SUM(AX8:AX29)"
+      }
+    ],
+    "Company Net": [
+      {
+        "row": 18,
+        "formula": "=AX18-AZ18"
+      },
+      {
+        "row": 19,
+        "formula": "=AX19-AZ19"
+      },
+      {
+        "row": 20,
+        "formula": "=AX20-AZ20"
+      },
+      {
+        "row": 21,
+        "formula": "=AX21-AZ21"
+      },
+      {
+        "row": 22,
+        "formula": "=AX22-AZ22"
+      },
+      {
+        "row": 23,
+        "formula": "=AX23-AZ23"
+      },
+      {
+        "row": 24,
+        "formula": "=AX24-AZ24"
+      },
+      {
+        "row": 25,
+        "formula": "=AX25-AZ25"
+      },
+      {
+        "row": 26,
+        "formula": "=AX26-AZ26"
+      },
+      {
+        "row": 27,
+        "formula": "=AX27-AZ27"
+      },
+      {
+        "row": 28,
+        "formula": "=AX28-AZ28"
+      },
+      {
+        "row": 29,
+        "formula": "=AX29-AZ29"
+      },
+      {
+        "row": 30,
+        "formula": "=SUM(BA8:BA29)"
+      }
+    ],
+    "Total OT": [
+      {
+        "row": 27,
+        "formula": "=AR27*AS27"
+      },
+      {
+        "row": 28,
+        "formula": "=AR28*AS28"
+      },
+      {
+        "row": 29,
+        "formula": "=AR29*AS29"
+      },
+      {
+        "row": 30,
+        "formula": "=SUM(AT8:AT29)"
+      }
+    ],
+    "Rate": [
+      {
+        "row": 30,
+        "formula": "=SUM(AO8:AO29)"
+      }
+    ],
+    "OT Rate": [
+      {
+        "row": 30,
+        "formula": "=AVERAGE(AR8:AR29)"
+      }
+    ],
+    "OT Units": [
+      {
+        "row": 30,
+        "formula": "=SUM(AS8:AS29)"
+      }
+    ],
+    "Advance": [
+      {
+        "row": 30,
+        "formula": "=SUM(AU8:AU29)"
+      }
+    ],
+    "Housing": [
+      {
+        "row": 30,
+        "formula": "=SUM(AV8:AV29)"
+      }
+    ],
+    "Allowances": [
+      {
+        "row": 30,
+        "formula": "=SUM(AW8:AW29)"
+      }
+    ],
+    "Labor Basic": [
+      {
+        "row": 30,
+        "formula": "=SUM(AY8:AY29)"
+      }
+    ],
+    "ID": [
+      {
+        "row": 31,
+        "formula": "=COUNTIF(H8:H37, TRUE)"
+      }
+    ]
+  }
+}

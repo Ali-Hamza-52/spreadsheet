@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +22,83 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Handsontable styling */
+.ht-header-cell {
+  background-color: #f3f4f6 !important;
+  font-weight: bold !important;
+  color: #1f2937 !important;
+  text-align: center !important;
+}
+
+.ht-summary-cell {
+  background-color: #fef3c7 !important;
+  font-weight: bold !important;
+  color: #92400e !important;
+  text-align: center !important;
+}
+
+.ht-employee-name {
+  font-weight: 600 !important;
+  background-color: #f9fafb !important;
+}
+
+.ht-green-cell {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+}
+
+.ht-red-cell {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .ht-header-cell {
+    background-color: #374151 !important;
+    color: #f9fafb !important;
+  }
+  
+  .ht-summary-cell {
+    background-color: #78350f !important;
+    color: #fde68a !important;
+  }
+  
+  .ht-employee-name {
+    background-color: #1f2937 !important;
+  }
+  
+  .ht-green-cell {
+    background-color: #064e3b !important;
+    color: #6ee7b7 !important;
+  }
+  
+  .ht-red-cell {
+    background-color: #7f1d1d !important;
+    color: #fca5a5 !important;
+  }
+}
+
+/* Handsontable container styling */
+.handsontable {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.handsontable th {
+  font-weight: 600;
+}
+
+/* Full screen Excel-like styling */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#__next {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
 }
